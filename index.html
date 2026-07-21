@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meet邻动人格测试｜青春奉贤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", Microsoft YaHei, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e0f7ff 0%, #f0eaff 100%);
+            color: #2d3748;
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 30px 12px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 32px 24px;
+            box-shadow: 0 8px 30px rgba(90, 140, 220, 0.12);
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,0.6);
+        }
+        h1 {
+            font-size: 28px;
+            background: linear-gradient(90deg, #4285f4, #8b5cf6);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .sub-title {
+            text-align: center;
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 26px;
+        }
+        .move-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            margin: 28px 0;
+        }
+        .move-step {
+            flex: 1;
+            text-align: center;
+            padding: 10px 4px;
+            border-radius: 14px;
+            background: linear-gradient(135deg,#dbeafe,#e9d5ff);
+            font-size: 13px;
+            color: #4338ca;
+            font-weight: 500;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 10px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg,#4285f4,#8b5cf6);
+            color: white;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        }
+        .btn-primary:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+        }
+        .btn-copy {
+            background: #f1f5f9;
+            color: #475569;
+            margin-top: 12px;
+        }
+        .qrcode-box {
+            text-align: center;
+            margin:20px 0;
+        }
+        .qrcode-box img {
+            width: 100%;
+            max-width: 460px;
+            border-radius: 16px;
+        }
+        .tip-text {
+            font-size: 13px;
+            color: #94a3b8;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .question-item {
+            margin: 30px 0;
+        }
+        .q-num {
+            display: inline-block;
+            width: 26px;
+            height: 26px;
+            text-align: center;
+            line-height: 26px;
+            border-radius: 50%;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: 14px;
+            margin-right: 8px;
+        }
+        .q-title {
+            font-weight: 500;
+            margin-bottom: 14px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .option-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+        .option:hover {
+            border-color: #c7d2fe;
+            background: #f8faff;
+        }
+        .option.selected {
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg,#eff6ff,#f3e8ff);
+        }
+        .result-code {
+            font-size: 42px;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(90deg,#4285f4,#8b5cf6);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 12px 0;
+            letter-spacing: 6px;
+        }
+        .result-name {
+            font-size: 24px;
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        .tag-wrap {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 16px 0 24px;
+        }
+        .tag {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+        .dim-block {
+            margin: 18px 0;
+            padding: 16px;
+            background: rgba(248,250,252,0.7);
+            border-radius: 14px;
+        }
+        .dim-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+        .step-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .step-table td, .step-table th {
+            border: none;
+            padding: 12px;
+            font-size: 14px;
+        }
+        .step-table th {
+            background: linear-gradient(135deg,#dbeafe,#e9d5ff);
+            color: #3730a3;
+        }
+        .step-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .copy-box {
+            background: #f8fafc;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin-top: 12px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 首页 -->
+    <div id="page-home" class="page active">
+        <div class="card">
+            <h1>Meet邻动人格测试</h1>
+            <p class="sub-title">青春奉贤｜基于M·O·V·E青年社交行为模型，解锁你的专属出行人格</p>
+            <div class="qrcode-box">
+                <img src="poster.png" alt="青春奉贤懂你">
+            </div>
+            <div class="move-bar">
+                <div class="move-step">M遇邻</div>
+                <div class="move-step">O破圈</div>
+                <div class="move-step">V探索</div>
+                <div class="move-step">E回响</div>
+            </div>
+            <h2 style="font-size:18px;margin-bottom:10px;">测试小规则</h2>
+            <p style="color:#475569;font-size:15px;">共12道趣味单选题，凭第一直觉选择，2分钟测出4位专属人格，匹配团区委官方青年活动。</p>
+            <br>
+            <button class="btn btn-primary" onclick="showPage('page-question')">开始测试</button>
+        </div>
+        <p class="tip-text">走出家门，找到同频的邻里伙伴，参与青春奉贤青年活动</p>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="page-question" class="page">
+        <div class="card">
+            <h1>答题区</h1>
+            <p class="sub-title">全部完成后即可查看完整人格+专属活动推荐</p>
+            <div id="question-list"></div>
+            <button class="btn btn-primary" onclick="calcResult()">查看我的邻动人格报告</button>
+            <p class="tip-text">每一题都需要选择，否则无法生成结果哦</p>
+        </div>
+    </div>
+
+    <!-- 结果页（已替换底部宣传文案） -->
+    <div id="page-result" class="page">
+        <div class="card">
+            <h1>你的邻动人格报告</h1>
+            <div id="result-content"></div>
+            <button class="btn btn-primary" onclick="restartTest()">重新测试</button>
+            <button class="btn btn-copy" onclick="copyShareText()">一键复制分享文案</button>
+            <div class="qrcode-box" style="margin-top:24px;">
+                <!-- 替换指定宣传文字 -->
+                <p style="text-align:center;margin-bottom:12px;color:#666;font-size:14px;">测试完毕！系统检测到你拥有有趣的“邻动DNA”。扫描关注“青春奉贤”公众号，遇见更多同频搭子。</p>
+                <img src="poster.png" alt="青春奉贤懂你">
+            </div>
+            <p class="tip-text">复制文案发给好友，一起来测你的专属社交出行人格</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// 页面切换
+function showPage(id){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+// 12道题目
+const questionData = [
+    {q:"拥有完整空闲时间，你更倾向？",a:"A. 找全新地点、体验新鲜事物",b:"B. 待在熟悉舒服的环境放空解压",dim:1},
+    {q:"附近新开公园/市集，你会？",a:"A. 立刻抽空去打卡好奇",b:"B. 没需求不会专门前往",dim:1},
+    {q:"未知目的地城市漫游活动，你的第一感受？",a:"A. 好奇，期待未知惊喜",b:"B. 担心不够放松，持观望态度",dim:1},
+    {q:"参加集体活动你习惯？",a:"A. 和熟人结伴出行更有动力",b:"B. 独自前往更自由不受约束",dim:2},
+    {q:"进入陌生社交场合？",a:"A. 主动搭话认识新朋友",b:"B. 先旁观，慢慢适应氛围",dim:2},
+    {q:"活动结束后你会？",a:"A. 主动加好友约下次",b:"B. 独自回味，不刻意维系",dim:2},
+    {q:"更喜欢哪种活动节奏？",a:"A. 单次轻量体验，随来随走",b:"B. 完整系列深度长期体验",dim:3},
+    {q:"看待活动挑战强度？",a:"A. 轻松松弛最重要，不用强求完成",b:"B. 适度挑战更有收获感",dim:3},
+    {q:"连续三周系列活动你？",a:"A. 容易担心时间冲突犹豫",b:"B. 期待完整系统体验",dim:3},
+    {q:"长期参与活动靠什么坚持？",a:"A. 主动组织、提升自我能力",b:"B. 和社群邻里建立归属感",dim:4},
+    {q:"在社群更愿意？",a:"A. 主动突破，担任活动主理人",b:"B. 长期扎根社区稳定参与",dim:4},
+    {q:"衡量长期参与的回报？",a:"A. 领导力、组织能力成长",b:"B. 邻里社群深厚羁绊",dim:4},
+];
+
+// 16人格完全匹配文档活动与描述
+const typeAll = {
+    SULG:{
+        name:"火花社交家",
+        desc:"被好奇心、新鲜感驱动，喜爱结伴社交，愿意牵头小型趣味活动，单次轻量参与无长期压力",
+        tag:["爱新鲜","结伴出行","轻松玩家","主理潜力"],
+        act:"缘分匹配所、心动营、萌娃·萌宠·Social、青年下午茶、大学生音乐季、轻观点、We来营"
+    },
+    SULR:{
+        name:"陪伴乐活族",
+        desc:"喜欢结伴打卡新鲜场景，适合短期轻松体验，可长期留在社群活跃，无需承担组织工作",
+        tag:["好奇星人","搭子依赖","松弛轻玩","社区扎根"],
+        act:"点亮青春小院、百年酱园、邻舍第一"
+    },
+    SUDG:{
+        name:"深度社交家",
+        desc:"热爱组队深耕长期兴趣项目，擅长牵头策划系列专题活动，和同好持续探索成长",
+        tag:["探索狂魔","深度组队","长线体验","活动主理人"],
+        act:"科创营、AIGC营、青年共创合伙人、人生理才计划、青年讲堂"
+    },
+    SUDR:{
+        name:"社群深耕者",
+        desc:"偏好结伴参与长线课程、志愿活动，愿意扎根社群成为稳定成员，沉浸式深度体验新鲜内容",
+        tag:["新鲜爱好者","固定搭子","沉浸式玩家","社区常驻"],
+        act:"可言读书会、诗歌角、生活学院、青年夜校"
+    },
+    SMLG:{
+        name:"自由进阶者",
+        desc:"偏爱独自探索新鲜事物，选择低门槛单次体验，可独立策划单人向小型分享活动",
+        tag:["独行探险家","轻量随性","自我成长","独立主理人"],
+        act:"百年酱园、轻观点、心动营"
+    },
+    SMLR:{
+        name:"自在漫游者",
+        desc:"习惯独自随性打卡各类场景，单次轻量参与，长期安静留存社群，不负责活动组织统筹",
+        tag:["城市漫游家","单人出行","松弛体验","慢扎根"],
+        act:"点亮青春小院、诗歌角、生活学院"
+    },
+    SMDG:{
+        name:"孤勇深潜者",
+        desc:"享受独自深耕长期专业探索项目，自主牵头系列研修，独立规划深度学习路线",
+        tag:["独立探索者","深度爱好者","专注成长","独行主理人"],
+        act:"AIGC营、科创营、English Corner、青年讲堂"
+    },
+    SMDR:{
+        name:"自然修行者",
+        desc:"偏爱独自沉浸式长期学习、公益志愿，安静扎根社群，全程自主节奏，无需强制组队社交",
+        tag:["山野独行客","沉浸式放空","自然治愈","社区守护者"],
+        act:"青年夜校、可言读书会、生活学院"
+    },
+    RULG:{
+        name:"氛围充电党",
+        desc:"依靠同伴相处舒缓情绪、补充能量，偏好短期治愈轻活动，可组织松弛氛围小型社交局",
+        tag:["治愈出行","好友搭子","轻松活动","活动新人主理"],
+        act:"萌娃·萌宠·Social、大学生音乐季、青年下午茶、心动营、轻观点"
+    },
+    RULR:{
+        name:"陪伴治愈系",
+        desc:"喜欢和搭子参与松弛休闲活动，单次参与无负担，长期依靠社群伙伴获得情绪治愈",
+        tag:["压力出逃","熟人结伴","低强度活动","社区常客"],
+        act:"邻舍第一、点亮青春小院"
+    },
+    RUDG:{
+        name:"疗愈合伙人",
+        desc:"愿意组队深耕治愈类长线项目，牵头打造舒缓主题系列活动，共建温和治愈社群",
+        tag:["结伴疗愈","深度活动","双向成长","疗愈主理人"],
+        act:"生活学院、诗歌角、青年共创合伙人、We来营"
+    },
+    RUDR:{
+        name:"深度治愈家",
+        desc:"和固定好友长期参与疗愈向长线活动，扎根社群，依靠长久陪伴获得内心安稳放松",
+        tag:["靠陪伴回血","长线共玩","深度情感","社群依靠"],
+        act:"可言读书会、青年夜校"
+    },
+    RMLG:{
+        name:"佛系独行侠",
+        desc:"独自出门放空修复身心，选择低门槛单次体验，可独立开设舒缓向单人小型分享",
+        tag:["独处充电","轻量化出行","佛系成长","单人组织者"],
+        act:"百年酱园、诗歌角单人创作、平板计划、轻观点"
+    },
+    RMLR:{
+        name:"自在充电者",
+        desc:"偏爱安静单人参与轻量活动，短期舒缓压力，长期低调留存社群，不参与组织工作",
+        tag:["单人放空党","松弛散步","稳定小角落","治愈独处"],
+        act:"点亮青春小院、生活学院、English Corner"
+    },
+    RMDG:{
+        name:"孤寂疗愈者",
+        desc:"独自深耕静心疗愈长线项目，自主策划治愈系列课程，依靠独处完成自我能量修复",
+        tag:["深度独处玩家","专注回血","自我提升","安静爱好者"],
+        act:"AIGC单人创作营、青年夜校、生活学院、青年讲堂"
+    },
+    RMDR:{
+        name:"山野疗愈师",
+        desc:"长期沉浸式独处舒缓体验，安静扎根社群沉淀内心，自主节奏，通过独处修复身心",
+        tag:["山野疗愈师","深度放空","自然独处","社区扎根青年"],
+        act:"可言读书会、生活学院、青年夜校"
+    },
+};
+
+// 四维文字说明
+const dimText = {
+    1:{
+        S:"Seeker探索者｜好奇心驱动，热衷新鲜场景",
+        R:"Recharger充电者｜休闲放松，以活动治愈情绪"
+    },
+    2:{
+        U:"Us结伴型｜喜欢搭子同行社交",
+        M:"Me独行型｜享受单人自在节奏"
+    },
+    3:{
+        L:"Light轻量型｜单次短活动，无长期压力",
+        D:"Deep深潜型｜长线系列课程、深度项目"
+    },
+    4:{
+        G:"Grow主理型｜愿意策划、牵头活动",
+        R:"Root扎根型｜安静常驻社群，不做组织者"
+    },
+};
+
+// 全局答题存储
+let answerRecord = {};
+let shareStr = "";
+
+// 渲染题目（清除题干重复序号）
+function renderQuestion(){
+    const wrap = document.getElementById("question-list");
+    wrap.innerHTML = "";
+    questionData.forEach((item,idx)=>{
+        const qId = idx;
+        const sel = answerRecord[qId] || "";
+        const cleanTitle = item.q.replace(/^\d+\.\s*/, '');
+        const html = `
+        <div class="question-item">
+            <div class="q-title">
+                <span class="q-num">${idx+1}</span>
+                ${cleanTitle}
+            </div>
+            <div class="option-box">
+                <div class="option ${sel==='A'?'selected':''}" onclick="selectOpt(${qId},'A')">${item.a}</div>
+                <div class="option ${sel==='B'?'selected':''}" onclick="selectOpt(${qId},'B')">${item.b}</div>
+            </div>
+        </div>`;
+        wrap.innerHTML += html;
+    })
+}
+
+// 选择答案
+function selectOpt(qidx,val){
+    answerRecord[qidx] = val;
+    renderQuestion();
+}
+
+// 计算人格、输出文档匹配活动
+function calcResult(){
+    for(let i=0;i<12;i++){
+        if(!answerRecord[i]){
+            alert("请完成全部12道题目再查看报告！");
+            return;
+        }
+    }
+    let d1A=0,d1B=0,d2A=0,d2B=0,d3A=0,d3B=0,d4A=0,d4B=0;
+    for(let i=0;i<12;i++){
+        const v = answerRecord[i];
+        const dim = questionData[i].dim;
+        if(dim===1) v==="A"?d1A++:d1B++;
+        if(dim===2) v==="A"?d2A++:d2B++;
+        if(dim===3) v==="A"?d3A++:d3B++;
+        if(dim===4) v==="A"?d4A++:d4B++;
+    }
+    const c1 = d1A>d1B ? "S":"R";
+    const c2 = d2A>d2B ? "U":"M";
+    const c3 = d3A>d3B ? "L":"D";
+    const c4 = d4A>d4B ? "G":"R";
+    const code = c1+c2+c3+c4;
+    const info = typeAll[code];
+    shareStr = `我的邻动人格代码：${code}｜${info.name}\n青春奉贤专属青年活动匹配测试，快来测出适合你的团区委活动！`;
+    const resWrap = document.getElementById("result-content");
+    let tagHtml = "";
+    info.tag.forEach(t=>tagHtml += `<span class="tag">${t}</span>`);
+    const html = `
+        <div class="result-code">${code}</div>
+        <div class="result-name">${info.name}</div>
+        <div class="tag-wrap">${tagHtml}</div>
+        <p style="text-align:center;margin-bottom:24px;color:#475569;">${info.desc}</p>
+        <h2 style="font-size:18px;margin-bottom:8px;">四维人格维度解析</h2>
+        <div class="dim-block">
+            <div class="dim-title">① 出门动力【${c1}】</div>
+            <p>${dimText[1][c1]}</p>
+        </div>
+        <div class="dim-block">
+            <div class="dim-title">② 社交偏好【${c2}】</div>
+            <p>${dimText[2][c2]}</p>
+        </div>
+        <div class="dim-block">
+            <div class="dim-title">③ 活动周期【${c3}】</div>
+            <p>${dimText[3][c3]}</p>
+        </div>
+        <div class="dim-block">
+            <div class="dim-title">④ 长期参与【${c4}】</div>
+            <p>${dimText[4][c4]}</p>
+        </div>
+        <h2 style="font-size:18px;margin:20px 0 8px;">为你匹配的团区委官方活动</h2>
+        <div style="padding:16px;background:#f0f7ff;border-radius:12px;text-align:center;line-height:1.8;color:#2b5cb8;font-weight:500;">
+            ${info.act}
+        </div>
+        <div class="copy-box" id="shareText">${shareStr}</div>
+    `;
+    resWrap.innerHTML = html;
+    showPage("page-result");
+}
+
+// 复制分享文案
+function copyShareText(){
+    navigator.clipboard.writeText(shareStr).then(()=>{
+        alert("分享文案复制成功！发给好友一起测～");
+    }).catch(()=>{
+        alert("复制失败，请手动复制文本框内容");
+    })
+}
+
+// 重置测试
+function restartTest(){
+    answerRecord = {};
+    renderQuestion();
+    showPage("page-home");
+}
+
+// 初始化渲染题目
+renderQuestion();
+</script>
+</body>
+</html>
